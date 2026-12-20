@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duelo de Mitos vs. Fatos — Atacadão Farmacentro</title>
+  <style>
+    /* =====================================================================
+       TOKENS DE DESIGN E IDENTIDADE VISUAL
+       Paleta vermelha e branca alinhada ao Atacadão Farmacentro —
+       Drogaria do Péricles, com cartões limpos e responsividade mobile-first.
+       ===================================================================== */
+    :root {
+      --bg-page: #f8f5f5;
+      --bg-surface: #ffffff;
+      --bg-soft: #fff3f3;
+      --bg-dark: #191213;
+      --bg-dark-elevated: #26191b;
+      --ink-main: #1b1415;
+      --ink-muted: #5b4d50;
+      --ink-inverse: #ffffff;
+      --brand-red: #dc141c;
+      --brand-red-deep: #9e0910;
+      --brand-red-bright: #ff2a34;
+      --brand-myth: #b91c1c;
+      --brand-fact: #0f766e;
+      --ok-green: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --err-red: #dc2626;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --border-subtle: rgba(158, 9, 16, 0.14);
+      --shadow-card: 0 14px 34px rgba(130, 10, 16, 0.08);
+      --shadow-btn: 0 6px 0 var(--brand-red-deep);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(220, 20, 28, 0.11), transparent 36%),
+        radial-gradient(circle at 95% 12%, rgba(158, 9, 16, 0.08), transparent 32%);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button,
+    select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--brand-red);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 24px 20px 50px;
+        gap: 22px;
+      }
+    }
+
+    /* =====================================================================
+       CABEÇALHO COM EMBLEMA SVG E CONTROLES DE PARTIDA
+       ===================================================================== */
+    .header-card {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-elevated) 100%);
+      color: var(--ink-inverse);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(25, 18, 19, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .header-card {
+        padding: 22px 24px;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblem-svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffd0d3;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: clamp(1.42rem, 3.6vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .main-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .setup-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 720px) {
+      .setup-bar {
+        grid-template-columns: 1.35fr auto auto;
+        align-items: end;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .category-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: #2f1f22;
+      color: var(--ink-inverse);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .round-pills {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 4px;
+    }
+
+    .round-btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.78);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .round-btn.is-active {
+      background: var(--brand-red);
+      color: var(--ink-inverse);
+      box-shadow: 0 3px 10px rgba(220, 20, 28, 0.45);
+    }
+
+    .restart-top-btn {
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--ink-inverse);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .restart-top-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       PLACAR, SEQUÊNCIA (STREAK) E PROGRESSO DA RODADA
+       ===================================================================== */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hud-grid {
+        gap: 14px;
+      }
+    }
+
+    .hud-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .hud-box {
+        padding: 14px 18px;
+      }
+    }
+
+    .hud-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-value {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      color: var(--brand-red-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-value.streak-hot {
+      color: #c2410c;
+    }
+
+    /* =====================================================================
+       CARTA DE MITO OU FATO E BOTÕES GRANDES DE RESPOSTA
+       ===================================================================== */
+    .duel-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px 24px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: cardSlide 260ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .duel-card {
+        padding: 28px 28px 30px;
+        gap: 20px;
+      }
+    }
+
+    @keyframes cardSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      border: 1px solid rgba(220, 20, 28, 0.22);
+      color: var(--brand-red-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .round-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: #f2e7e8;
+      overflow: hidden;
+    }
+
+    .round-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--brand-red-deep), var(--brand-red-bright));
+      transition: width 360ms ease;
+    }
+
+    .statement-box {
+      background: linear-gradient(135deg, #fff8f8 0%, #ffffff 60%, #fff2f2 100%);
+      border: 1.5px solid rgba(220, 20, 28, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .statement-box {
+        padding: 24px 24px;
+      }
+    }
+
+    .statement-prompt {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brand-red);
+    }
+
+    .statement-text {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.7vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--ink-main);
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .decision-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .verdict-btn {
+      min-height: 68px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .verdict-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .verdict-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .verdict-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    .verdict-btn.is-selected {
+      opacity: 1;
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(25, 18, 19, 0.22);
+    }
+
+    .btn-mito {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      color: var(--ink-inverse);
+      box-shadow: 0 6px 0 #691010;
+    }
+
+    .btn-fato {
+      background: linear-gradient(135deg, #16a34a, #14532d);
+      color: var(--ink-inverse);
+      box-shadow: 0 6px 0 #0d381e;
+    }
+
+    /* =====================================================================
+       CARTÃO DE EXPLICAÇÃO INSTANTÂNEA
+       ===================================================================== */
+    .feedback-card {
+      display: none;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1.5px solid transparent;
+      flex-direction: column;
+      gap: 10px;
+      animation: feedbackPop 240ms ease;
+    }
+
+    .feedback-card.is-visible {
+      display: flex;
+    }
+
+    .feedback-card.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .feedback-card.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    @keyframes feedbackPop {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-status {
+      font-size: 1rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .feedback-card.is-correct .feedback-status {
+      color: #15803d;
+    }
+
+    .feedback-card.is-wrong .feedback-status {
+      color: #b91c1c;
+    }
+
+    .answer-badge {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      border: 1px solid rgba(27, 20, 21, 0.14);
+    }
+
+    .feedback-explanation {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    .next-card-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    .next-card-btn {
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-red-deep));
+      color: var(--ink-inverse);
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-fast);
+    }
+
+    .next-card-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       TELA FINAL DE DESEMPENHO E RANKING
+       ===================================================================== */
+    .summary-card {
+      display: none;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 20px;
+      animation: cardSlide 300ms ease;
+    }
+
+    .summary-card.is-visible {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .summary-card {
+        padding: 30px;
+      }
+    }
+
+    .rank-panel {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #380f14 100%);
+      color: var(--ink-inverse);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rank-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff9fa4;
+    }
+
+    .rank-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .rank-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 68ch;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .summary-metrics {
+        gap: 14px;
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-soft);
+      border: 1px solid rgba(220, 20, 28, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .metric-num {
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-weight: 900;
+      color: var(--brand-red-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary-action {
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-red-deep));
+      color: var(--ink-inverse);
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-fast);
+    }
+
+    .btn-primary-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary-action {
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .btn-secondary-action:hover {
+      background: #2d1e20;
+      transform: translateY(-2px);
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #15803d;
+      min-height: 20px;
+    }
+
+    /* =====================================================================
+       AVISO EDUCATIVO AMIGÁVEL E RODAPÉ
+       ===================================================================== */
+    .disclaimer-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(158, 9, 16, 0.16);
+      border-left: 4px solid var(--brand-red);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      box-shadow: 0 8px 20px rgba(130, 10, 16, 0.04);
+    }
+
+    .disclaimer-box strong {
+      color: var(--ink-main);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===================================================================
+         1. CABEÇALHO COM EMBLEMA SVG, CATEGORIA, RODADAS E REINÍCIO
+         =================================================================== -->
+    <header class="header-card">
+      <div class="brand-row">
+        <div class="brand-lockup">
+          <svg
+            class="emblem-svg"
+            viewBox="0 0 420 126"
+            role="img"
+            aria-label="Atacadão Farmacentro - Drogaria do Péricles"
+          >
+            <defs>
+              <linearGradient id="duelBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff2630" />
+                <stop offset="55%" stop-color="#dc141c" />
+                <stop offset="100%" stop-color="#9e0910" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M 52 14
+                 C 24 14, 10 38, 12 68
+                 C 14 98, 32 114, 62 114
+                 L 368 106
+                 C 396 105, 410 82, 408 52
+                 C 406 24, 386 10, 356 11 Z"
+              fill="url(#duelBadgeGrad)"
+              stroke="#ffffff"
+              stroke-width="6"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M 54 32
+                 H 76
+                 V 52
+                 H 96
+                 V 74
+                 H 76
+                 V 94
+                 H 54
+                 V 74
+                 H 34
+                 V 52
+                 H 54 Z"
+              fill="#ffffff"
+              stroke="#9e0910"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+
+            <text
+              x="114"
+              y="52"
+              fill="#ffffff"
+              font-family="Impact, 'Arial Narrow', 'Oswald', sans-serif"
+              font-size="37"
+              font-weight="900"
+              letter-spacing="1.2"
+              textLength="272"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              ATACADÃO
+            </text>
+
+            <rect
+              x="114"
+              y="57"
+              width="274"
+              height="30"
+              rx="6"
+              fill="none"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="1.8"
+            />
+
+            <text
+              x="251"
+              y="80"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="'Arial Narrow', 'Oswald', sans-serif"
+              font-size="25"
+              font-weight="800"
+              letter-spacing="2.2"
+            >
+              FARMACENTRO
+            </text>
+
+            <text
+              x="254"
+              y="104"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="'Brush Script MT', 'Segoe Script', cursive"
+              font-size="18.5"
+              font-style="italic"
+            >
+              Drogaria do Péricles
+            </text>
+          </svg>
+
+          <div class="heading-group">
+            <span class="kicker-tag">⚡ Jogo Rápido • Saúde &amp; Rotina</span>
+            <h1 class="main-title">Duelo de Mitos vs. Fatos</h1>
+            <p class="main-subtitle">
+              Teste seu radar contra boatos de balcão, suplementos, vírus e hábitos do dia a dia.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-bar">
+        <div class="field-group">
+          <label class="field-label" for="categorySelect">Categoria das cartas</label>
+          <select id="categorySelect" class="category-select">
+            <option value="ALL">Todas as Categorias (28 cartas)</option>
+            <option value="Medicamentos e Rotina">Medicamentos e Rotina (7 cartas)</option>
+            <option value="Suplementos e Vitaminas">Suplementos e Vitaminas (7 cartas)</option>
+            <option value="Vírus e Cuidados">Vírus e Cuidados (7 cartas)</option>
+            <option value="Mitos do Dia a Dia">Mitos do Dia a Dia (7 cartas)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Cartas na partida</span>
+          <div class="round-pills" role="group" aria-label="Escolher quantidade de cartas">
+            <button type="button" class="round-btn" data-count="8">8 cartas</button>
+            <button type="button" class="round-btn is-active" data-count="12">12 cartas</button>
+            <button type="button" class="round-btn" data-count="16">16 cartas</button>
+          </div>
+        </div>
+
+        <button type="button" class="restart-top-btn" id="restartTopBtn">
+          <span>↺</span>
+          <span>Nova Partida</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         2. PLACAR, SEQUÊNCIA (STREAK) E CONTADOR DE CARTAS
+         =================================================================== -->
+    <section class="hud-grid" aria-label="Placar da partida">
+      <article class="hud-box">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value" id="scoreDisplay">0 pts</span>
+      </article>
+
+      <article class="hud-box">
+        <span class="hud-label">Sequência (Streak)</span>
+        <span class="hud-value" id="streakDisplay">🔥 0</span>
+      </article>
+
+      <article class="hud-box">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value" id="hitsDisplay">0 / 12</span>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         3. CARTA ATUAL DO DUELO + BOTÕES MITO E FATO + EXPLICAÇÃO
+         =================================================================== -->
+    <main class="duel-card" id="duelStage">
+      <div class="card-top-meta">
+        <span class="category-chip" id="cardCategoryBadge">🏷️ Categoria</span>
+        <span class="progress-text" id="cardCounterText">Carta 1 de 12</span>
+      </div>
+
+      <div class="round-bar-track" aria-hidden="true">
+        <div class="round-bar-fill" id="roundProgressBar"></div>
+      </div>
+
+      <div class="statement-box">
+        <span class="statement-prompt">É MITO ou é FATO?</span>
+        <h2 class="statement-text" id="statementText">Carregando afirmação...</h2>
+      </div>
+
+      <div class="decision-grid">
+        <button type="button" class="verdict-btn btn-mito" id="btnMito" data-verdict="MITO">
+          <span>🚫</span>
+          <span>MITO</span>
+        </button>
+        <button type="button" class="verdict-btn btn-fato" id="btnFato" data-verdict="FATO">
+          <span>✅</span>
+          <span>FATO</span>
+        </button>
+      </div>
+
+      <section class="feedback-card" id="feedbackCard" role="status" aria-live="polite">
+        <div class="feedback-header">
+          <span class="feedback-status" id="feedbackStatus"></span>
+          <span class="answer-badge" id="feedbackCorrectBadge"></span>
+        </div>
+        <p class="feedback-explanation" id="feedbackExplanation"></p>
+        <div class="next-card-row">
+          <button type="button" class="next-card-btn" id="nextCardBtn">
+            <span>Próxima carta</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         4. TELA FINAL COM DESEMPENHO, RANKING E COMPARTILHAMENTO
+         =================================================================== -->
+    <section class="summary-card" id="summaryStage" aria-label="Resultado final">
+      <div class="rank-panel">
+        <span class="rank-kicker" id="summaryMetaKicker">Partida concluída</span>
+        <h2 class="rank-title" id="summaryRankTitle">Mestre do Balcão</h2>
+        <p class="rank-desc" id="summaryRankDesc"></p>
+      </div>
+
+      <div class="summary-metrics">
+        <div class="metric-card">
+          <span class="metric-label">Pontuação Final</span>
+          <span class="metric-num" id="finalScoreNum">0 pts</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Taxa de Acerto</span>
+          <span class="metric-num" id="finalAccuracyNum">0%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Maior Sequência</span>
+          <span class="metric-num" id="finalBestStreakNum">0</span>
+        </div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn-primary-action" id="playAgainBtn">
+          <span>🎮</span>
+          <span>Jogar Novamente</span>
+        </button>
+        <button type="button" class="btn-secondary-action" id="copySummaryBtn">
+          <span>📋</span>
+          <span>Copiar Resultado</span>
+        </button>
+      </div>
+
+      <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================================================================
+         5. AVISO EDUCATIVO E RODAPÉ
+         =================================================================== -->
+    <aside class="disclaimer-box">
+      <strong>Aviso educativo:</strong> Este jogo tem caráter informativo, recreativo e educativo,
+      ajudando a separar mitos comuns de fatos de forma leve. Ele não substitui orientação médica
+      ou farmacêutica profissional nem serve para diagnóstico ou prescrição.
+    </aside>
+
+    <footer class="footer-note">
+      Duelo de Mitos vs. Fatos • Atacadão Farmacentro — Drogaria do Péricles
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         BANCO DE 28 CARTAS ORGANIZADO EM 4 CATEGORIAS (7 CARTAS CADA)
+         =================================================================== */
+      const CARDS_BANK = [
+        // --- Medicamentos e Rotina (7) ---
+        {
+          id: "med-1",
+          category: "Medicamentos e Rotina",
+          statement: "Partir ou amassar qualquer comprimido ao meio pode alterar a forma como o medicamento é liberado no organismo.",
+          answer: "FATO",
+          explanation: "Comprimidos de liberação prolongada ou revestidos não devem ser partidos ou triturados sem orientação, pois isso pode alterar a absorção ou causar irritação."
+        },
+        {
+          id: "med-2",
+          category: "Medicamentos e Rotina",
+          statement: "Guardar remédios dentro do armário do banheiro é ideal porque mantém tudo prático perto da pia.",
+          answer: "MITO",
+          explanation: "O banheiro costuma ter umidade e variações de temperatura que podem comprometer a estabilidade dos medicamentos. O ideal é local seco, fresco e fora do alcance de crianças."
+        },
+        {
+          id: "med-3",
+          category: "Medicamentos e Rotina",
+          statement: "Se você esquecer uma dose no horário previsto, tomar duas doses juntas na próxima hora compensa o atraso.",
+          answer: "MITO",
+          explanation: "Dobrar a dose por conta própria aumenta o risco de efeitos adversos. Em caso de esquecimento, consulte a bula ou pergunte ao farmacêutico ou médico."
+        },
+        {
+          id: "med-4",
+          category: "Medicamentos e Rotina",
+          statement: "Antibióticos servem para tratar diretamente infecções causadas por vírus, como resfriado comum ou gripe.",
+          answer: "MITO",
+          explanation: "Antibióticos atuam contra bactérias, não contra vírus. O uso inadequado não resolve quadros virais e favorece a resistência bacteriana."
+        },
+        {
+          id: "med-5",
+          category: "Medicamentos e Rotina",
+          statement: "Ler a embalagem e conferir a validade antes de tomar qualquer medicamento é um hábito básico de segurança.",
+          answer: "FATO",
+          explanation: "Conferir nome do princípio ativo, concentração, dose e prazo de validade evita trocas acidentais e reduz erros de uso no dia a dia."
+        },
+        {
+          id: "med-6",
+          category: "Medicamentos e Rotina",
+          statement: "Misturar bebidas alcoólicas com medicamentos pode intensificar sonolência, tontura ou sobrecarga no fígado.",
+          answer: "FATO",
+          explanation: "O álcool interage com diversos medicamentos, podendo cortar o efeito esperado, potencializar sedação ou sobrecarregar o organismo."
+        },
+        {
+          id: "med-7",
+          category: "Medicamentos e Rotina",
+          statement: "Se o sintoma melhora no segundo dia, já é seguro interromper o antibiótico sem falar com quem prescreveu.",
+          answer: "MITO",
+          explanation: "A melhora inicial dos sintomas não significa que o tratamento deva ser interrompido antes do prazo indicado na prescrição."
+        },
+
+        // --- Suplementos e Vitaminas (7) ---
+        {
+          id: "sup-1",
+          category: "Suplementos e Vitaminas",
+          statement: "Suplementos alimentares substituem refeições completas e uma alimentação variada do dia a dia.",
+          answer: "MITO",
+          explanation: "Suplementos servem para complementar a dieta quando há necessidade ou objetivo específico — eles não substituem comida de verdade nem hábitos saudáveis."
+        },
+        {
+          id: "sup-2",
+          category: "Suplementos e Vitaminas",
+          statement: "Vitaminas e minerais em excesso também podem trazer problemas e não trazem benefício infinito só porque 'é vitamina'.",
+          answer: "FATO",
+          explanation: "Mesmo nutrientes essenciais têm limites seguros de ingestão; o excesso de certas vitaminas e minerais pode causar desconfortos ou toxicidade."
+        },
+        {
+          id: "sup-3",
+          category: "Suplementos e Vitaminas",
+          statement: "A maca peruana é uma raiz tradicionalmente usada em suplementos alimentares, mas não faz milagre sozinha sem rotina.",
+          answer: "FATO",
+          explanation: "A maca peruana integra fórmulas de suplementação, porém seus resultados no dia a dia dependem de contexto, regularidade e hábitos gerais de saúde."
+        },
+        {
+          id: "sup-4",
+          category: "Suplementos e Vitaminas",
+          statement: "Suplementos naturais não têm chance nenhuma de interagir com medicamentos de uso contínuo.",
+          answer: "MITO",
+          explanation: "Extratos vegetais, minerais e suplementos podem interferir na absorção ou no efeito de alguns medicamentos; vale sempre checar com um profissional."
+        },
+        {
+          id: "sup-5",
+          category: "Suplementos e Vitaminas",
+          statement: "A tabela nutricional e a lista de ingredientes ajudam a comparar porções e doses reais entre marcas.",
+          answer: "FATO",
+          explanation: "Olhar a porção indicada no rótulo evita confundir o valor de uma cápsula com o valor de duas ou três cápsulas."
+        },
+        {
+          id: "sup-6",
+          category: "Suplementos e Vitaminas",
+          statement: "Tomar vitamina C em dose altíssima impede totalmente que você pegue qualquer virose respiratória.",
+          answer: "MITO",
+          explanation: "A vitamina C participa de funções do sistema imunológico, mas não cria um escudo absoluto contra vírus respiratórios."
+        },
+        {
+          id: "sup-7",
+          category: "Suplementos e Vitaminas",
+          statement: "A necessidade de suplementação varia de pessoa para pessoa conforme idade, dieta e exames ou avaliação clínica.",
+          answer: "FATO",
+          explanation: "Cada organismo tem demandas próprias; o que funciona para um amigo ou vizinho pode não ser necessário para outra pessoa."
+        },
+
+        // --- Vírus e Cuidados (7) ---
+        {
+          id: "vir-1",
+          category: "Vírus e Cuidados",
+          statement: "Lavar bem as mãos com água e sabão ou usar álcool em gel reduz a transmissão de vírus respiratórios.",
+          answer: "FATO",
+          explanation: "A higiene frequente das mãos quebra a cadeia de transmissão ao evitar que partículas virais levadas às superfícies alcancem olhos, nariz e boca."
+        },
+        {
+          id: "vir-2",
+          category: "Vírus e Cuidados",
+          statement: "Vacinas atualizadas ajudam a reduzir o risco de formas graves, internações e complicações de vírus respiratórios.",
+          answer: "FATO",
+          explanation: "A imunização prepara o sistema de defesa para responder melhor ao vírus, diminuindo a chance de evolução grave mesmo quando há infecção."
+        },
+        {
+          id: "vir-3",
+          category: "Vírus e Cuidados",
+          statement: "Apenas andar na chuva ou tomar vento frio já cria o vírus da gripe do nada dentro do corpo.",
+          answer: "MITO",
+          explanation: "A gripe é causada pelo vírus Influenza; chuva ou frio não geram o vírus, embora ambientes fechados e mudanças de tempo favoreçam circulação e irritação."
+        },
+        {
+          id: "vir-4",
+          category: "Vírus e Cuidados",
+          statement: "Manter ambientes ventilados ajuda a reduzir o acúmulo de partículas respiratórias em espaços fechados.",
+          answer: "FATO",
+          explanation: "A renovação do ar diminui a concentração de aerossóis e gotículas em locais com várias pessoas."
+        },
+        {
+          id: "vir-5",
+          category: "Vírus e Cuidados",
+          statement: "Gripe e resfriado são exatamente a mesma doença com nomes diferentes.",
+          answer: "MITO",
+          explanation: "Embora compartilhem sintomas parecidos, a gripe costuma ser causada por vírus Influenza e tende a vir mais forte e repentina que o resfriado comum."
+        },
+        {
+          id: "vir-6",
+          category: "Vírus e Cuidados",
+          statement: "Cobrir nariz e boca ao tossir ou espirrar ajuda a proteger quem está por perto.",
+          answer: "FATO",
+          explanation: "Usar o antebraço ou lenço descartável e higienizar as mãos em seguida reduz o espalhamento de gotículas."
+        },
+        {
+          id: "vir-7",
+          category: "Vírus e Cuidados",
+          statement: "Em quadros respiratórios, manter boa hidratação e observar sinais de alerta faz parte do cuidado básico.",
+          answer: "FATO",
+          explanation: "Beber líquidos ajuda a manter as mucosas hidratadas, e ficar atento a falta de ar ou piora rápida indica quando buscar avaliação médica."
+        },
+
+        // --- Mitos do Dia a Dia (7) ---
+        {
+          id: "dia-1",
+          category: "Mitos do Dia a Dia",
+          statement: "Beber água ao longo do dia ajuda a manter a hidratação e o funcionamento adequado do corpo.",
+          answer: "FATO",
+          explanation: "A água participa de praticamente todos os processos do organismo, da regulação térmica ao transporte de nutrientes."
+        },
+        {
+          id: "dia-2",
+          category: "Mitos do Dia a Dia",
+          statement: "Dormir poucas horas durante a semana não afeta atenção, humor ou disposição porque 'dá para compensar tudo no domingo'.",
+          answer: "MITO",
+          explanation: "Uma noite longa no fim de semana ajuda a aliviar o cansaço, mas não apaga totalmente os efeitos de noites curtas repetidas no foco e na saúde."
+        },
+        {
+          id: "dia-3",
+          category: "Mitos do Dia a Dia",
+          statement: "Fazer pausas curtas para alongar ou caminhar ajuda quem passa muitas horas sentado ou em pé no balcão.",
+          answer: "FATO",
+          explanation: "Pequenas pausas aliviam a rigidez muscular, melhoram a circulação e ajudam a segurar a atenção durante o turno."
+        },
+        {
+          id: "dia-4",
+          category: "Mitos do Dia a Dia",
+          statement: "Protetor solar só precisa ser usado na praia ou na piscina em dia de sol forte.",
+          answer: "MITO",
+          explanation: "A radiação ultravioleta também atravessa nuvens e atinge a pele no dia a dia urbano, em caminhadas e deslocamentos."
+        },
+        {
+          id: "dia-5",
+          category: "Mitos do Dia a Dia",
+          statement: "A 'vizinha tomou e deu certo' é critério suficiente para qualquer pessoa usar o mesmo produto sem avaliar o próprio caso.",
+          answer: "MITO",
+          explanation: "Cada pessoa tem histórico, idade, condições de saúde e uso de outros itens diferentes; o que serviu para alguém pode não ser indicado para outro."
+        },
+        {
+          id: "dia-6",
+          category: "Mitos do Dia a Dia",
+          statement: "Sede intensa já é um sinal de que o corpo precisa de líquidos, mas esperar ficar com muita sede não é o único jeito de se cuidar.",
+          answer: "FATO",
+          explanation: "Criar o hábito de beber água em intervalos regulares evita chegar ao ponto de desidratação mais acentuada."
+        },
+        {
+          id: "dia-7",
+          category: "Mitos do Dia a Dia",
+          statement: "Manter rotina regular de alimentação, sono e movimento pesa mais a longo prazo do que soluções mágicas de um dia.",
+          answer: "FATO",
+          explanation: "Constância em hábitos simples constrói resultados reais e sustentáveis muito mais do que promessas rápidas."
+        }
+      ];
+
+      /* ===================================================================
+         ESTADO DA PARTIDA
+         =================================================================== */
+      const state = {
+        category: "ALL",
+        roundCount: 12,
+        deck: [],
+        currentIndex: 0,
+        answered: false,
+        score: 0,
+        hits: 0,
+        streak: 0,
+        bestStreak: 0
+      };
+
+      /* ===================================================================
+         REFERÊNCIAS DO DOM
+         =================================================================== */
+      const els = {
+        categorySelect: document.getElementById("categorySelect"),
+        roundButtons: Array.from(document.querySelectorAll(".round-btn")),
+        restartTopBtn: document.getElementById("restartTopBtn"),
+        scoreDisplay: document.getElementById("scoreDisplay"),
+        streakDisplay: document.getElementById("streakDisplay"),
+        hitsDisplay: document.getElementById("hitsDisplay"),
+        duelStage: document.getElementById("duelStage"),
+        cardCategoryBadge: document.getElementById("cardCategoryBadge"),
+        cardCounterText: document.getElementById("cardCounterText"),
+        roundProgressBar: document.getElementById("roundProgressBar"),
+        statementText: document.getElementById("statementText"),
+        btnMito: document.getElementById("btnMito"),
+        btnFato: document.getElementById("btnFato"),
+        feedbackCard: document.getElementById("feedbackCard"),
+        feedbackStatus: document.getElementById("feedbackStatus"),
+        feedbackCorrectBadge: document.getElementById("feedbackCorrectBadge"),
+        feedbackExplanation: document.getElementById("feedbackExplanation"),
+        nextCardBtn: document.getElementById("nextCardBtn"),
+        summaryStage: document.getElementById("summaryStage"),
+        summaryMetaKicker: document.getElementById("summaryMetaKicker"),
+        summaryRankTitle: document.getElementById("summaryRankTitle"),
+        summaryRankDesc: document.getElementById("summaryRankDesc"),
+        finalScoreNum: document.getElementById("finalScoreNum"),
+        finalAccuracyNum: document.getElementById("finalAccuracyNum"),
+        finalBestStreakNum: document.getElementById("finalBestStreakNum"),
+        playAgainBtn: document.getElementById("playAgainBtn"),
+        copySummaryBtn: document.getElementById("copySummaryBtn"),
+        copyStatus: document.getElementById("copyStatus")
+      };
+
+      /* ===================================================================
+         EMBARALHAMENTO SEM REPETIÇÃO (FISHER-YATES)
+         =================================================================== */
+      function shuffleArray(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function buildDeck(category, requestedCount) {
+        const pool =
+          category === "ALL"
+            ? CARDS_BANK
+            : CARDS_BANK.filter(function (card) {
+                return card.category === category;
+              });
+
+        const shuffled = shuffleArray(pool);
+        const safeCount = Math.min(requestedCount, shuffled.length);
+        return shuffled.slice(0, safeCount);
+      }
+
+      /* ===================================================================
+         ATUALIZAÇÃO DO PLACAR E DA CARTA
+         =================================================================== */
+      function updateHud() {
+        els.scoreDisplay.textContent = state.score + " pts";
+        els.streakDisplay.textContent = "🔥 " + state.streak;
+        els.streakDisplay.classList.toggle("streak-hot", state.streak >= 3);
+        els.hitsDisplay.textContent = state.hits + " / " + state.deck.length;
+      }
+
+      function renderCard() {
+        const card = state.deck[state.currentIndex];
+        const total = state.deck.length;
+        state.answered = false;
+
+        els.duelStage.style.display = "flex";
+        els.summaryStage.classList.remove("is-visible");
+        els.copyStatus.textContent = "";
+
+        els.cardCategoryBadge.textContent = "🏷️ " + card.category;
+        els.cardCounterText.textContent = "Carta " + (state.currentIndex + 1) + " de " + total;
+
+        const progressPct = ((state.currentIndex + 1) / total) * 100;
+        els.roundProgressBar.style.width = progressPct + "%";
+
+        els.statementText.textContent = card.statement;
+
+        els.btnMito.disabled = false;
+        els.btnFato.disabled = false;
+        els.btnMito.classList.remove("is-selected");
+        els.btnFato.classList.remove("is-selected");
+
+        els.feedbackCard.classList.remove("is-visible", "is-correct", "is-wrong");
+        els.nextCardBtn.innerHTML =
+          state.currentIndex === total - 1
+            ? "<span>Ver resultado final</span><span>🏆</span>"
+            : "<span>Próxima carta</span><span>→</span>";
+      }
+
+      /* ===================================================================
+         AVALIAÇÃO DA ESCOLHA (MITO OU FATO)
+         =================================================================== */
+      function handleVerdict(chosenVerdict) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const card = state.deck[state.currentIndex];
+        const isCorrect = chosenVerdict === card.answer;
+
+        els.btnMito.disabled = true;
+        els.btnFato.disabled = true;
+
+        if (chosenVerdict === "MITO") {
+          els.btnMito.classList.add("is-selected");
+        } else {
+          els.btnFato.classList.add("is-selected");
+        }
+
+        if (isCorrect) {
+          state.hits += 1;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) {
+            state.bestStreak = state.streak;
+          }
+          const bonus = Math.max(0, (state.streak - 1) * 25);
+          const gained = 100 + bonus;
+          state.score += gained;
+
+          els.feedbackCard.classList.add("is-visible", "is-correct");
+          els.feedbackStatus.textContent =
+            bonus > 0
+              ? "🎉 Mandou bem! +" + gained + " pts (inclui bônus de sequência!)"
+              : "✅ Acertou em cheio! +100 pts";
+        } else {
+          state.streak = 0;
+          els.feedbackCard.classList.add("is-visible", "is-wrong");
+          els.feedbackStatus.textContent = "❌ Quase! Esse boato pegou de jeito.";
+        }
+
+        els.feedbackCorrectBadge.textContent = "Resposta certa: " + card.answer;
+        els.feedbackExplanation.textContent = card.explanation;
+        updateHud();
+      }
+
+      /* ===================================================================
+         RANKING FINAL E TELA DE RESUMO
+         =================================================================== */
+      function computeRank(accuracy) {
+        if (accuracy >= 85) {
+          return {
+            title: "Mestre do Balcão",
+            desc: "Radar afiadíssimo! Você separa mito de fato com clareza e não cai em conversa fiada."
+          };
+        }
+        if (accuracy >= 60) {
+          return {
+            title: "Radar Afia-Mito",
+            desc: "Muito bom! Você mandou bem na maior parte das cartas e pegou os pontos-chave da rotina."
+          };
+        }
+        if (accuracy >= 35) {
+          return {
+            title: "Aprendiz de Farmácia",
+            desc: "Boa partida para aquecer! Algumas pegadinhas passaram, mas já deu para afiar o olhar."
+          };
+        }
+        return {
+          title: "Caçador de Pegadinhas",
+          desc: "Os boatos fizeram hora extra hoje, mas o jogo serve exatamente para rir, aprender e jogar de novo!"
+        };
+      }
+
+      function renderSummary() {
+        els.duelStage.style.display = "none";
+        els.summaryStage.classList.add("is-visible");
+
+        const total = state.deck.length;
+        const accuracy = total > 0 ? Math.round((state.hits / total) * 100) : 0;
+        const rank = computeRank(accuracy);
+        const categoryLabel =
+          state.category === "ALL" ? "Todas as Categorias" : state.category;
+
+        els.summaryMetaKicker.textContent =
+          categoryLabel + " • " + total + " cartas";
+        els.summaryRankTitle.textContent = rank.title;
+        els.summaryRankDesc.textContent = rank.desc;
+
+        els.finalScoreNum.textContent = state.score + " pts";
+        els.finalAccuracyNum.textContent = accuracy + "%";
+        els.finalBestStreakNum.textContent = state.bestStreak;
+      }
+
+      /* ===================================================================
+         COPIAR RESULTADO COM FALLBACK SEGURO
+         =================================================================== */
+      function copyMatchResult() {
+        const total = state.deck.length;
+        const accuracy = total > 0 ? Math.round((state.hits / total) * 100) : 0;
+        const rank = computeRank(accuracy);
+        const categoryLabel =
+          state.category === "ALL" ? "Todas as Categorias" : state.category;
+
+        const summaryText = [
+          "Duelo de Mitos vs. Fatos — Atacadão Farmacentro",
+          "Categoria: " + categoryLabel + " (" + total + " cartas)",
+          "Título: " + rank.title,
+          "Pontuação: " + state.score + " pts | Acertos: " + state.hits + "/" + total + " (" + accuracy + "%) | Maior sequência: " + state.bestStreak
+        ].join("\n");
+
+        let didCopy = false;
+        try {
+          const area = document.createElement("textarea");
+          area.value = summaryText;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          didCopy = document.execCommand("copy");
+          document.body.removeChild(area);
+        } catch (err) {
+          didCopy = false;
+        }
+
+        if (didCopy) {
+          els.copyStatus.textContent = "Resultado copiado! Pronto para colar onde você quiser.";
+        } else {
+          els.copyStatus.textContent =
+            "Copie manualmente: " +
+            rank.title +
+            " — " +
+            state.score +
+            " pts (" +
+            accuracy +
+            "% de acerto).";
+        }
+      }
+
+      /* ===================================================================
+         INICIAR NOVA PARTIDA
+         =================================================================== */
+      function startNewGame() {
+        state.deck = buildDeck(state.category, state.roundCount);
+        state.currentIndex = 0;
+        state.answered = false;
+        state.score = 0;
+        state.hits = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+
+        els.roundButtons.forEach(function (btn) {
+          const btnCount = Number(btn.getAttribute("data-count"));
+          btn.classList.toggle("is-active", btnCount === state.roundCount);
+        });
+
+        updateHud();
+        renderCard();
+      }
+
+      /* ===================================================================
+         EVENTOS
+         =================================================================== */
+      els.categorySelect.addEventListener("change", function (event) {
+        state.category = event.target.value;
+        startNewGame();
+      });
+
+      els.roundButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const nextCount = Number(btn.getAttribute("data-count"));
+          if (nextCount) {
+            state.roundCount = nextCount;
+            startNewGame();
+          }
+        });
+      });
+
+      els.restartTopBtn.addEventListener("click", startNewGame);
+      els.playAgainBtn.addEventListener("click", startNewGame);
+
+      els.btnMito.addEventListener("click", function () {
+        handleVerdict("MITO");
+      });
+
+      els.btnFato.addEventListener("click", function () {
+        handleVerdict("FATO");
+      });
+
+      els.nextCardBtn.addEventListener("click", function () {
+        if (!state.answered) return;
+        if (state.currentIndex < state.deck.length - 1) {
+          state.currentIndex += 1;
+          renderCard();
+        } else {
+          renderSummary();
+        }
+      });
+
+      els.copySummaryBtn.addEventListener("click", copyMatchResult);
+
+      startNewGame();
+    })();
+  </script>
+</body>
+</html>
